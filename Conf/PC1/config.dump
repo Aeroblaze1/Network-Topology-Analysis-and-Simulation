@@ -1,0 +1,5 @@
+hostname PC1
+interface eth0
+ ip address 192.168.2.10 255.255.255.0
+ gateway 192.168.2.1
+description Right-lan workstation

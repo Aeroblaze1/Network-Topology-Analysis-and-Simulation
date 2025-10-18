@@ -1,0 +1,32 @@
+hostname R1
+!
+interface GigabitEthernet0/0
+ description to-R2
+ ip address 10.0.0.1 255.255.255.252
+ bandwidth 100000
+ mtu 1500
+ no shutdown
+!
+interface GigabitEthernet0/1
+ description to-LAN-Left
+ ip address 192.168.1.1 255.255.255.0
+ bandwidth 100000
+ mtu 1500
+ no shutdown
+!
+interface GigabitEthernet0/2
+ description backup-to-R3
+ ip address 10.0.0.9 255.255.255.252
+ bandwidth 51200
+ mtu 1500
+ no shutdown
+!
+router ospf 1
+ network 10.0.0.0 0.0.0.3 area 0
+ network 10.0.0.8 0.0.0.3 area 0
+ network 192.168.1.0 0.0.0.255 area 0
+!
+line vty 0 4
+ login
+!
+end

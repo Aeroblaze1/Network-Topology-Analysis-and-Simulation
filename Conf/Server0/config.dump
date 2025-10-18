@@ -1,0 +1,8 @@
+hostname Server0
+interface eth0
+ ip address 192.168.2.100 255.255.255.0
+ gateway 192.168.2.1
+services:
+ - http: 80
+ - db: 5432
+description Application server on right LAN

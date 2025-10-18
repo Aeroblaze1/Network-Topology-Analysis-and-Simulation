@@ -1,0 +1,22 @@
+hostname SW1
+!
+vlan 1
+ name DEFAULT_VLAN
+!
+interface FastEthernet0/1
+ description PC0
+ switchport mode access
+ switchport access vlan 1
+!
+interface FastEthernet0/2
+ description Laptop0
+ switchport mode access
+ switchport access vlan 1
+!
+interface GigabitEthernet0/1
+ description uplink-to-R1
+ switchport mode trunk
+!
+spanning-tree mode pvst
+!
+end

@@ -1,0 +1,29 @@
+hostname R2
+!
+interface GigabitEthernet0/0
+ description to-R1
+ ip address 10.0.0.2 255.255.255.252
+ bandwidth 100000
+ mtu 1500
+ no shutdown
+!
+interface GigabitEthernet0/1
+ description to-R3
+ ip address 10.0.0.5 255.255.255.252
+ bandwidth 100000
+ mtu 1500
+ no shutdown
+!
+interface FastEthernet0/1
+ description optional-LAN
+ ip address 172.16.0.1 255.255.255.0
+ bandwidth 100000
+ mtu 1500
+ no shutdown
+!
+router ospf 1
+ network 10.0.0.0 0.0.0.3 area 0
+ network 10.0.0.4 0.0.0.3 area 0
+ network 172.16.0.0 0.0.0.255 area 0
+!
+end

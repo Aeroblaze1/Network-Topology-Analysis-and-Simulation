@@ -1,0 +1,6 @@
+{
+  "Laptop0": {"apps": {"video": 30, "voip": 0.064}},
+  "PC0": {"apps": {"file_transfer": 40}},
+  "PC1": {"apps": {"video": 10}},
+  "Server0": {"apps": {"db": 40}}
+}
